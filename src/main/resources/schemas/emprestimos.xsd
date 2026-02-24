@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://biblioteca.com/emprestimos"
+           targetNamespace="http://biblioteca.com/emprestimos"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="Emprestimo">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long" minOccurs="0"/>
+            <xs:element name="cpfUsuario" type="xs:string"/>
+            <xs:element name="isbnLivro" type="xs:string"/>
+            <xs:element name="dataEmprestimo" type="xs:date"/>
+            <xs:element name="dataPrevistaDevolucao" type="xs:date"/>
+            <xs:element name="dataDevolucao" type="xs:date" minOccurs="0"/>
+            <xs:element name="status" type="tns:StatusEmprestimo"/>
+            <xs:element name="valorMulta" type="xs:decimal" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="StatusEmprestimo">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ATIVO"/>
+            <xs:enumeration value="DEVOLVIDO"/>
+            <xs:enumeration value="ATRASADO"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="RegistrarEmprestimoRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cpfUsuario" type="xs:string"/>
+                <xs:element name="isbnLivro" type="xs:string"/>
+                <xs:element name="diasEmprestimo" type="xs:int" default="14"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RegistrarEmprestimoResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="emprestimo" type="tns:Emprestimo"/>
+                <xs:element name="mensagem" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RegistrarDevolucaoRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="emprestimoId" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RegistrarDevolucaoResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="emprestimo" type="tns:Emprestimo"/>
+                <xs:element name="diasAtraso" type="xs:int"/>
+                <xs:element name="valorMulta" type="xs:decimal"/>
+                <xs:element name="mensagem" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarHistoricoRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cpfUsuario" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarHistoricoResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="emprestimos" type="tns:Emprestimo" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarEmprestimosAtivosRequest">
+        <xs:complexType>
+            <xs:sequence/>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarEmprestimosAtivosResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="emprestimos" type="tns:Emprestimo" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

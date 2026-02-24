@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://biblioteca.com/livros"
+           targetNamespace="http://biblioteca.com/livros"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="Livro">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long" minOccurs="0"/>
+            <xs:element name="isbn" type="xs:string"/>
+            <xs:element name="titulo" type="xs:string"/>
+            <xs:element name="autor" type="xs:string"/>
+            <xs:element name="categoria" type="tns:CategoriaLivro"/>
+            <xs:element name="anoPublicacao" type="xs:int"/>
+            <xs:element name="quantidadeDisponivel" type="xs:int"/>
+            <xs:element name="quantidadeTotal" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="LivroAtulizado">
+        <xs:sequence>
+            <xs:element name="isbn" type="xs:string"/>
+            <xs:element name="titulo" type="xs:string"/>
+            <xs:element name="autor" type="xs:string"/>
+            <xs:element name="categoria" type="tns:CategoriaLivro"/>
+            <xs:element name="anoPublicacao" type="xs:int"/>
+            <xs:element name="quantidadeDisponivel" type="xs:int"/>
+            <xs:element name="quantidadeTotal" type="xs:int"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="CategoriaLivro">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="FICCAO"/>
+            <xs:enumeration value="NAO_FICCAO"/>
+            <xs:enumeration value="TECNICO"/>
+            <xs:enumeration value="BIOGRAFIA"/>
+            <xs:enumeration value="INFANTIL"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="CadastrarLivroRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livro" type="tns:Livro"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CadastrarLivroResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livro" type="tns:Livro"/>
+                <xs:element name="mensagem" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarLivroPorIsbnRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="isbn" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarLivroPorIsbnResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livro" type="tns:Livro"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarLivrosDisponiveisRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="categoria" type="tns:CategoriaLivro" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListarLivrosDisponiveisResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livros" type="tns:Livro" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="AtualizarInfoLivroRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="titulo" type="xs:string"/>
+                <xs:element name="livro" type="tns:LivroAtulizado"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="AtualizarInfoLivroResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="livro" type="tns:Livro"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: soap
+
+  webservices:
+    wsdl-locations: classpath:schemas/
+
+  main:
+    allow-bean-definition-overriding: true
+
+  h2:
+    console:
+      enabled: true
+
+  datasource:
+    url: jdbc:h2:mem:soapdb
+    username: sa
+    password:
+    driverClassName: org.h2.Driver
+
+    jpa:
+      database-platform: org.hibernate.dialect.H2Dialect
+      hibernate:
+        ddl-auto: create-drop
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+logging:
+  level:
+    root: INFO
+    org.springframework.ws: DEBUG
+    org.springframework.ws.server: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.springframework.transaction: DEBUG
+    tech.project.soap: DEBUG
+
+server:
+  error:
+    include-message: always
+    include-stacktrace: always

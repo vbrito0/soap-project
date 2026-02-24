@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://biblioteca.com/usuarios"
+           targetNamespace="http://biblioteca.com/usuarios"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="Usuario">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long" minOccurs="0"/>
+            <xs:element name="nome" type="xs:string"/>
+            <xs:element name="cpf" type="tns:CpfType"/>
+            <xs:element name="email" type="tns:EmailType"/>
+            <xs:element name="telefone" type="tns:TelefoneType"/>
+            <xs:element name="dataCadastro" type="xs:date" minOccurs="0"/>
+            <xs:element name="ativo" type="xs:boolean" default="true"/>
+        </xs:sequence>
+    </xs:complexType>
+    
+    <xs:simpleType name="CpfType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="((\d{2}\.\d{3}\.\d{3}\/\d{4}\-\d{2})|(\d{3}\.\d{3}\.\d{3}\-\d{2}))" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TelefoneType">
+            <xs:restriction base="xs:string">
+                <xs:pattern value="\(\d{2}\) \d{4,5}-\d{4}"/>
+            </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="EmailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="([0-9a-zA-Z]([-.\w]*[0-9a-zA-Z])*@([0-9a-zA-Z][-\w]*[0-9a-zA-Z]\.)+[a-zA-Z]{2,9})"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:element name="CadastrarUsuarioRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="usuario" type="tns:Usuario"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CadastrarUsuarioResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="usuario" type="tns:Usuario"/>
+                <xs:element name="mensagem" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarUsuarioPorCpfRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cpf" type="tns:CpfType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ConsultarUsuarioPorCpfResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="usuario" type="tns:Usuario"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="AtualizarUsuarioRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="usuario" type="tns:Usuario"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="AtualizarUsuarioResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="usuario" type="tns:Usuario"/>
+                <xs:element name="mensagem" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
